@@ -46,6 +46,7 @@ table{width:100%;margin:1.1em 0 1.45em;font-size:.9em;line-height:1.65;font-vari
 <main id="reader">
 <noscript><nav style="line-height:2;padding-bottom:22px"><strong>文章目录</strong><br>
 <!--NEXT-LINK-->
+<a href="#d2026-12-29">12 月 29 日　时间采样中的混叠</a><br>
 <a href="#d2026-12-28">12 月 28 日　群体决策中的隐藏剖面</a><br>
 <a href="#d2026-12-27">12 月 27 日　年轮定年中的时间锚点</a><br>
 <a href="#d2026-12-26">12 月 26 日　帕累托前沿</a><br>
@@ -54,6 +55,56 @@ table{width:100%;margin:1.1em 0 1.45em;font-size:.9em;line-height:1.65;font-vari
 <a href="#d2026-12-23">12 月 23 日　信号检测论</a><br>
 </nav></noscript>
 <!--NEXT-ARTICLE-->
+<article id="d2026-12-29" data-no="007" data-topic="时间采样中的混叠">
+<header><div class="meta"><b>NO. 007</b><i></i><time datetime="2026-12-29">2026 / 12 / 29</time></div><h1>车轮每帧倒转 3°，动画师该把方向改回来吗？</h1><div class="area">影像 × 信号处理 × 海洋观测<span>·</span>约 4 分钟</div></header>
+<div class="body">
+<p>一辆自行车向右驶过橱窗。从镜头这侧看，车轮应该顺时针转。可你把视频一帧帧往前拨，辐条却在逆时针挪，每次恰好 3°。</p>
+<p>动画师说，工程里设的明明是顺时针。你手里只有导出的视频。现在就把这条标成“旋转方向做反了”，证据够吗？</p>
+<blockquote>先看十二点钟方向的那根辐条。下一帧，离十二点最近的还是它吗？</blockquote>
+<h2><span class="sec">01</span>十二点那根辐条去哪了？</h2>
+<p>做个自拟实验。把轮心固定在画面中央，正对车轮拍摄。轮上只有 12 根完全相同、均匀分布的辐条，轮胎没有字，画面也没有运动模糊。</p>
+<p>相邻辐条相隔 360° ÷ 12 ＝ 30°。把顺时针记作正方向。第一帧，一根辐条正好在 0°，它左边那根在 −30°。</p>
+<p>让车轮顺时针转 27°，再拍一张。</p>
+<ul><li>原来在 0° 的那根，到了 ＋27°。</li><li>原来在 −30° 的那根，到了 −3°。</li></ul>
+<p>你盯着十二点附近那条线，眼睛很容易把 0° 和 −3° 连起来。可接上去的是它的邻居。</p>
+<p>更麻烦的是，把整只轮子逆时针转 3°，每根辐条也恰好落在同一组位置上。两种转法每帧都相差一个辐条间距。连拍一千帧，只要各自保持这个步幅，画面依旧帧帧相同。</p>
+<p>这就是<strong>时间混叠</strong>。连续发生的两种不同运动，在选定的拍摄时刻留下了完全相同的记录。<a target="_blank" rel="noopener noreferrer" href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html">MIT《计算摄影》教材第 12.1.2 节</a>用车轮演示了这种现象。关键在于固定位置每秒经过多少根辐条，光看车轮每秒转几圈会漏掉一个倍数。</p>
+<h2><span class="sec">02</span>只补一张，拍在哪一刻？</h2>
+<p>假设只剩两种候选，且帧间匀速。与其继续往后拍，不如回到工程里，取出两帧正中间的画面。</p>
+<p>如果实际顺转 27°，半程就顺转了 13.5°。如果实际倒转 3°，半程只倒转了 1.5°。这次两组位置错开了 15°，正好是半个辐条间距，一眼就能分开。</p>
+<p><strong>用原动画重新渲染中间那一刻，和拿成片做补帧，有什么区别？</strong></p>
+<p>两种转法给补帧软件的输入完全一样。软件可以凭经验猜一种，却无法单凭这些帧证明工程里是哪一种。重新渲染则能读到原来没拍下来的时刻。</p>
+<h2><span class="sec">03</span>每天正午拍一次海，为什么会看到半个月的节奏？</h2>
+<p>美国国家海洋局的<a target="_blank" rel="noopener noreferrer" href="https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html">潮汐教材</a>介绍了一种常见情形，连续两次高潮约隔 12 小时 25 分。下面用这个近似值做推演，假定每次涨落的形状和幅度都完全一样。</p>
+<p>在码头的水尺旁架一台相机，每天正午拍一张。第一天正午恰逢高潮。</p>
+<p>两轮潮水要走 24 小时 50 分，相机只等了 24 小时。所以第二天拍照时，离对应的高潮还差 50 分钟。第三天差 100 分钟。相机每天都在往潮汐周期的更早处挪。</p>
+<p>一个周期有 745 分钟。每天错开 50 分钟，745 ÷ 50 ＝ 14.9。约 15 天后，正午照片里的水位又接近起点。哪怕每次高潮都一样高，按日期连起照片里的水位，也会看出一条约半个月起伏一次的曲线。</p>
+<p>车轮每帧少走 3° 才够一个辐条间距，正午相机每天少等 50 分钟才够两轮潮。两次观察之间，完整重复过的部分都从记录里消失了。</p>
+<p>这里有个容易误判的地方。真实海洋还有<a target="_blank" rel="noopener noreferrer" href="https://oceanservice.noaa.gov/facts/springtide.html">大潮和小潮</a>，日月引潮作用的组合确实会让潮差变化。每天正午的一次读数，既没量当天的最高水位，也没量最低水位，单靠这条曲线就认定潮差变了，证据还不够。</p>
+<h2><span class="sec">04</span>给审片意见加一条验证办法</h2>
+<p>下次看到反常的周期运动，先找出画面隔多远会重复，再给眼前的位移加上一个重复间距。另一种运动如果也说得通，就挑两种预测分得最开的时刻补一次观测。</p>
+<p>开头那条审片意见，我会这样写。</p>
+<blockquote>成片中辐条看起来每帧倒转 3°。请从工程补渲染相邻两帧的中点，确认转向后再决定改不改动画。</blockquote>
+</div>
+<section id="d2026-12-29-quiz" class="quiz"><h2>今日理解测试</h2><p class="hint">共 3 题。答案仅在当前页面核对。</p>
+<fieldset data-answer="B" data-explain="每帧的转角相差 30°，恰好是一个重复间距。第 n 帧相差 n 个间距，排列仍相同。"><legend>01　核心机制</legend>
+<p>为什么把原视频按相同间隔再拍一千帧，仍可能分不清两种匀速转法？</p>
+<label class="pick"><input type="radio" name="d2026-12-29-1" value="A"><span>A. 因为轮心固定，画面无法记录任何旋转。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-29-1" value="B"><span>B. 因为两种转法在每个拍摄时刻都给出相同的辐条排列。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-29-1" value="C"><span>C. 因为视频播放得太快，逐帧暂停就能分清。</span></label>
+<p class="why" hidden></p></fieldset>
+<fieldset data-answer="3" data-explain="左邻那条线从 −40 厘米移到 −3 厘米，比向右移到 37 厘米的原线更近。"><legend>02　换个场景</legend>
+<p>一条向右匀速移动的传送带上，每隔 40 厘米有一条相同的白线，除此之外没有标记。每帧白线实际向右移动 37 厘米。按最近位置配对，白线看起来每帧向左移动多少厘米？</p>
+<label class="number"><input type="number" step="any" inputmode="decimal" aria-label="白线向左移动的厘米数" placeholder="输入厘米数">厘米</label>
+<p class="why" hidden></p></fieldset>
+<fieldset data-answer="C" data-explain="红辐条把重复间距从 30° 延长到 360°。顺转 27° 和逆转 333° 后，红辐条仍在同一位置。"><legend>03　适用边界</legend>
+<p>给车轮只涂一根红辐条，每帧都能看清。已知车轮匀速，每帧只可能顺转 27° 或逆转 333°。仅看这些瞬时画面能分清吗？</p>
+<label class="pick"><input type="radio" name="d2026-12-29-3" value="A"><span>A. 能，唯一的红色标记可以排除所有歧义。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-29-3" value="B"><span>B. 能，只要连续看满一整圈。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-29-3" value="C"><span>C. 不能，两种转法每帧恰好相差一整圈。</span></label>
+<p class="why" hidden></p></fieldset>
+</section>
+</article>
 <article id="d2026-12-28" data-no="006" data-topic="群体决策中的隐藏剖面">
 <header><div class="meta"><b>NO. 006</b><i></i><time datetime="2026-12-28">2026 / 12 / 28</time></div><h1>三个人都说东街的老招牌更多，为什么还要翻一次相册？</h1><div class="area">社会心理学 × 城市采风 × 野生动物调查<span>·</span>约 4 分钟</div></header>
 <div class="body">
