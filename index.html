@@ -46,6 +46,7 @@ table{width:100%;margin:1.1em 0 1.45em;font-size:.9em;line-height:1.65;font-vari
 <main id="reader">
 <noscript><nav style="line-height:2;padding-bottom:22px"><strong>文章目录</strong><br>
 <!--NEXT-LINK-->
+<a href="#d2026-12-30">12 月 30 日　利特尔定律</a><br>
 <a href="#d2026-12-29">12 月 29 日　时间采样中的混叠</a><br>
 <a href="#d2026-12-28">12 月 28 日　群体决策中的隐藏剖面</a><br>
 <a href="#d2026-12-27">12 月 27 日　年轮定年中的时间锚点</a><br>
@@ -55,6 +56,62 @@ table{width:100%;margin:1.1em 0 1.45em;font-size:.9em;line-height:1.65;font-vari
 <a href="#d2026-12-23">12 月 23 日　信号检测论</a><br>
 </nav></noscript>
 <!--NEXT-ARTICLE-->
+<article id="d2026-12-30" data-no="008" data-topic="利特尔定律">
+<header><div class="meta"><b>NO. 008</b><i></i><time datetime="2026-12-30">2026 / 12 / 30</time></div><h1>展厅里平均有 20 个人，隔壁只有 12 个。哪边的观众待得更久？</h1><div class="area">展览设计 × 运筹学 × 湖泊科学<span>·</span>约 4 分钟</div></header>
+<div class="body">
+<p>一场插画展有两个厅。甲厅挂着巨幅海报，乙厅摆着一本本可以翻阅的手稿。策展人想给观众平均停留更久的展厅加几张长凳。</p>
+<p>两小时的专场结束，工作人员交来一张表。门口的计数器只记进出，不认人，没法把某次进门和某次出门配成一对。</p>
+<table><thead><tr><th scope="col">展厅</th><th scope="col">平均同时在场人数</th><th scope="col">累计进场人次</th></tr></thead><tbody><tr><td>甲厅</td><td>20 人</td><td>240 人次</td></tr><tr><td>乙厅</td><td>12 人</td><td>72 人次</td></tr></tbody></table>
+<p>这是自拟案例。两厅开场前和结束时都无人，进出没有漏记，人数按在场时间加权平均。每次进场单独算一次。</p>
+<p>你会把长凳搬去哪边？还是觉得少了每个人的进出时间，根本算不了？</p>
+<blockquote>只想一件事。假如有 5 个人在厅里一起待了 2 分钟，他们合计贡献了多少分钟？</blockquote>
+<h2><span class="sec">01</span>把每位观众画成一条横线</h2>
+<p>在方格纸上，横轴画时间，每格 1 分钟。每位观众占一行，从进门画到出门。先画一个只有 3 个人的小展厅。</p>
+<p>小许从第 0 分钟待到第 4 分钟，小周从第 1 分钟待到第 3 分钟，小陈从第 2 分钟待到第 5 分钟。</p>
+<table><thead><tr><th scope="col">观众</th><th scope="col">0–1</th><th scope="col">1–2</th><th scope="col">2–3</th><th scope="col">3–4</th><th scope="col">4–5</th></tr></thead><tbody>
+<tr><td>小许</td><td>■</td><td>■</td><td>■</td><td>■</td><td>·</td></tr>
+<tr><td>小周</td><td>·</td><td>■</td><td>■</td><td>·</td><td>·</td></tr>
+<tr><td>小陈</td><td>·</td><td>·</td><td>■</td><td>■</td><td>■</td></tr>
+<tr><td>在场人数</td><td>1</td><td>2</td><td>3</td><td>2</td><td>1</td></tr></tbody></table>
+<p>横着数，每个人分别待了 4、2、3 分钟，合计 9 人·分钟。竖着数，每分钟分别有 1、2、3、2、1 人，加起来也是 9 人·分钟。</p>
+<p>现在用手遮住前三行，只留最下面一行。你再也看不出谁待了最久，但仍然知道一共有 9 个实心格。只要还知道进来过 3 人次，就能算出平均每次待了 3 分钟。</p>
+<p><strong>同一块面积，横着数是所有人的停留时间之和，竖着数是每个时段的人数乘以时长再相加。</strong></p>
+<h2><span class="sec">02</span>人少的那个厅，平均停留时间反而翻倍</h2>
+<p>回到专场。两小时是 120 分钟，先把人数换成方格数。</p>
+<ul><li>甲厅共有 20 × 120 ＝ 2,400 人·分钟。分给 240 人次，平均每次 <strong>10 分钟</strong>。</li><li>乙厅共有 12 × 120 ＝ 1,440 人·分钟。分给 72 人次，平均每次 <strong>20 分钟</strong>。</li></ul>
+<p>按策展人定的规则，长凳给乙厅。甲厅同时在场的人更多，靠的是进来的人多，平均每分钟进来 2 人，乙厅只有 0.6 人。</p>
+<p>把刚才的算法换个写法，就得到了运筹学里的<strong>利特尔定律</strong>。</p>
+<blockquote>平均在场人数 ＝ 单位时间进场人次 × 平均每次停留时间</blockquote>
+<p><a target="_blank" rel="noopener noreferrer" href="https://web.eng.ucsd.edu/~massimo/ECE158A/Handouts_files/Little.pdf#page=11">John D. C. Little 与 Stephen C. Graves 的教材章节《Little’s Law》</a>解释了一个容易忽略的条件。在这种起止都为空、每次进入都对应一次离开的完整场次里，即便观众乘大巴成批到达，横竖数出的格子依然一样多。</p>
+<h2><span class="sec">03</span>一座湖也有“观众”</h2>
+<p>把展厅换成湖，把每一小份水当成一位观众。湖里存了多少水，相当于有多少人在场。每天流进多少水，相当于每天进来多少人。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.epa.gov/sites/default/files/2015-08/documents/the_lake_and_reservoir_restoration_guidance_manual_3.pdf#page=23">美国环保署《湖泊与水库修复指导手册》图 2-B</a>给了一个教学算例。湖里有 500 英亩英尺的水，每天流入和流出各 10 英亩英尺。用水量除以每天的流量，500 ÷ 10 ＝ 50 天。这叫水力停留时间。</p>
+<p>这里的湖没有每天排空。这个简化模型用稳定的水量和相等的进出流量来估算平均时间。50 天也不是给每一滴水规定的离开日期。就像乙厅平均停留 20 分钟，你仍然不知道有多少人只翻了两页就走。</p>
+<h2><span class="sec">04</span>长凳到底该放在哪儿？</h2>
+<p>如果策展人把目标改成“照顾单次站立超过 15 分钟的人”，刚才的结论还够用吗？</p>
+<p>假设乙厅的 72 人次全程都站着。可以是每次都待 20 分钟，也可以是 60 次各待 10 分钟，另外 12 次各待 70 分钟。两种情况合计都是 1,440 人·分钟，超过 15 分钟的却分别有 72 人次和 12 人次。</p>
+<p>我会先在平面图上圈出要研究的区域。门外排队的人如果没算进在场人数，算出来的时间就不含排队。再核对观察起止时有没有人跨过边界。最后看决定需要的是平均值，还是超过某个时长的人数。</p>
+<p><strong>要算平均停留时间，数格子就够了。要知道有多少条长线，得把那些行重新看一遍。</strong></p>
+</div>
+<section id="d2026-12-30-quiz" class="quiz"><h2>今日理解测试</h2><p class="hint">共 3 题。答案仅在当前页面核对。</p>
+<fieldset data-answer="C" data-explain="每个实心格既属于某一次参观，也属于某一分钟。换个方向相加不会改变总量。"><legend>01　核心机制</legend>
+<p>同一场展览里，为什么把每次停留的分钟数相加，会等于把每分钟的平均在场人数乘以 1 分钟再相加？</p>
+<label class="pick"><input type="radio" name="d2026-12-30-1" value="A"><span>A. 因为所有观众的停留时间都相同。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-30-1" value="B"><span>B. 因为每分钟进场的人数都一样。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-30-1" value="C"><span>C. 因为两种方法把每一份在场时间都恰好算了一次。</span></label>
+<p class="why" hidden></p></fieldset>
+<fieldset data-answer="20" data-explain="6 小时是 360 分钟。5 × 360 ÷ 90 ＝ 20 分钟，其中包括等候时间。"><legend>02　换个场景</legend>
+<p>一家修车铺营业 6 小时，开门前和关门时店内都没有车。当天共接收并交还 90 辆车，按时间平均有 5 辆车在店内，含待修和修好的车。每辆车从接收到交还平均经过多少分钟？</p>
+<label class="number"><input type="number" step="any" inputmode="decimal" aria-label="从接收到交还的平均分钟数" placeholder="输入分钟数">分钟</label>
+<p class="why" hidden></p></fieldset>
+<fieldset data-answer="A" data-explain="窗口内的格子混入了老客的时间，还可能截掉新客离开前的一段。人数差不能补回这些时长。"><legend>03　适用边界</legend>
+<p>咖啡馆只统计 12 点到 13 点。12 点时已有 8 位客人，13 点仍有 6 位。已知这一小时平均在场人数和新进人次，能否仅凭这两项和起止人数，精确算出这批新客从进门到离开的平均时长？</p>
+<label class="pick"><input type="radio" name="d2026-12-30-3" value="A"><span>A. 不能，老客贡献了部分在场时间，新客也可能在 13 点后继续停留。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-30-3" value="B"><span>B. 能，只需用平均在场人数乘 60 再除以新进人次。</span></label>
+<label class="pick"><input type="radio" name="d2026-12-30-3" value="C"><span>C. 能，只需把起止人数的差加到新进人次上再计算。</span></label>
+<p class="why" hidden></p></fieldset>
+</section>
+</article>
 <article id="d2026-12-29" data-no="007" data-topic="时间采样中的混叠">
 <header><div class="meta"><b>NO. 007</b><i></i><time datetime="2026-12-29">2026 / 12 / 29</time></div><h1>车轮每帧倒转 3°，动画师该把方向改回来吗？</h1><div class="area">影像 × 信号处理 × 海洋观测<span>·</span>约 4 分钟</div></header>
 <div class="body">
